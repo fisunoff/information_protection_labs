@@ -1,12 +1,6 @@
 import re
-from typing import Generator
 
-from utils import get_text_bits_list
-
-def split_to_blocks(list_: list[int], block_len: int = 8) -> Generator[list[int], None, None]:
-    """Разбиение списка на блоки заданной длины"""
-    for i in range(0, len(list_), block_len):
-        yield list_[i:i + block_len]
+from utils import get_text_bits_list, split_to_blocks
 
 
 class Coder:
@@ -24,6 +18,9 @@ class Coder:
         return re.sub(r'([.!?]+)\s{2,}', r'\1 ', text)
 
     def encode(self, msg: str) -> str:
+
+        # text - исх сообщение
+        # msg - что зашифровать
         text = self._normalize_container(self.container_text)
 
         # Добавляем маркер окончания к сообщению и переводим в биты

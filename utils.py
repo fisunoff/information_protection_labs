@@ -1,3 +1,12 @@
+from typing import Generator
+
+
+def split_to_blocks(list_: list[int], block_len: int = 8) -> Generator[list[int], None, None]:
+    """Разбиение списка на блоки заданной длины"""
+    for i in range(0, len(list_), block_len):
+        yield list_[i:i + block_len]
+
+
 def get_text_bits_list(text: str) -> list[int]:
     """Перевод строки в список битов (UTF-8)"""
     result = []

@@ -5,18 +5,19 @@ from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
 
 from lab8 import Coder as Lab8Coder
+from lab9 import Coder as Lab9Coder
 
 app = FastAPI()
 
 
 class EncodeRequest(pydantic.BaseModel):
-    kind: Literal['lab8'] = pydantic.Field(description='Название лабораторной работы (алгоритма)')
+    kind: Literal['lab8', 'lab9'] = pydantic.Field(description='Название лабораторной работы (алгоритма)')
     key: str = pydantic.Field(description='Ключ или текст-контейнер')
     open_text: str = pydantic.Field(description='Открытый текст, который нужно скрыть/зашифровать')
 
 
 class DecodeRequest(pydantic.BaseModel):
-    kind: Literal['lab8'] = pydantic.Field(description='Название лабораторной работы (алгоритма)')
+    kind: Literal['lab8', 'lab9'] = pydantic.Field(description='Название лабораторной работы (алгоритма)')
     key: str = pydantic.Field(description='Ключ (если требуется алгоритмом)')
     encoded_text: str = pydantic.Field(description='Текст с зашифрованными/скрытыми данными')
 
@@ -34,6 +35,8 @@ def get_coder(kind: str, key: str):
     match kind:
         case 'lab8':
             return Lab8Coder(key)
+        case 'lab9':
+            return Lab9Coder(key)
         case _:
             # Используем HTTPException вместо обычного Exception,
             # чтобы клиент получил статус 400 Bad Request, а не 500 Internal Server Error
