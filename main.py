@@ -6,6 +6,7 @@ from fastapi.responses import FileResponse
 
 from lab8 import Coder as Lab8Coder
 from lab9 import Coder as Lab9Coder
+from utils import CoderInterface
 
 app = FastAPI()
 
@@ -31,7 +32,7 @@ def read_root():
     return FileResponse('interface.html')
 
 
-def get_coder(kind: str, key: str):
+def get_coder(kind: str, key: str) -> CoderInterface:
     match kind:
         case 'lab8':
             return Lab8Coder(key)

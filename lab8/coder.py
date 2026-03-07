@@ -1,11 +1,11 @@
 import re
 
-from utils import get_text_bits_list, split_to_blocks
+from utils import get_text_bits_list, split_to_blocks, CoderInterface
 
 
-class Coder:
+class Coder(CoderInterface):
     def __init__(self, container_text: str = ''):
-        self.container_text = container_text
+        super().__init__(container_text)
         # В качестве маркера окончания используем нулевой символ (Null byte)
         self.end_marker = '\0'
 

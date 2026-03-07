@@ -1,13 +1,10 @@
-import re
-from typing import Generator
-
-from utils import get_text_bits_list, split_to_blocks
+from utils import get_text_bits_list, split_to_blocks, CoderInterface
 
 NBSP_CHAR = chr(160)
 
-class Coder:
+class Coder(CoderInterface):
     def __init__(self, container_text: str = ''):
-        self.container_text = container_text
+        super().__init__(container_text)
         # В качестве маркера окончания используем нулевой символ (Null byte)
         self.end_marker = '\0'
 

@@ -1,4 +1,18 @@
+import abc
 from typing import Generator
+
+
+class CoderInterface(abc.ABC):
+    def __init__(self, container_text: str = ''):
+        self.container_text = container_text
+
+    @abc.abstractmethod
+    def encode(self, msg: str) -> str:
+        ...
+
+    @abc.abstractmethod
+    def decode(self, msg: str) -> str:
+        ...
 
 
 def split_to_blocks(list_: list[int], block_len: int = 8) -> Generator[list[int], None, None]:
