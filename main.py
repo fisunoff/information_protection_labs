@@ -4,6 +4,7 @@ import pydantic
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
 
+from lab7 import Lab7Coder
 from lab8 import Coder as Lab8Coder
 from lab9 import Coder as Lab9Coder
 from utils import CoderInterface
@@ -12,13 +13,13 @@ app = FastAPI()
 
 
 class EncodeRequest(pydantic.BaseModel):
-    kind: Literal['lab8', 'lab9'] = pydantic.Field(description='Название лабораторной работы (алгоритма)')
+    kind: Literal['lab7', 'lab8', 'lab9'] = pydantic.Field(description='Название лабораторной работы (алгоритма)')
     key: str = pydantic.Field(description='Ключ или текст-контейнер')
     open_text: str = pydantic.Field(description='Открытый текст, который нужно скрыть/зашифровать')
 
 
 class DecodeRequest(pydantic.BaseModel):
-    kind: Literal['lab8', 'lab9'] = pydantic.Field(description='Название лабораторной работы (алгоритма)')
+    kind: Literal['lab7', 'lab8', 'lab9'] = pydantic.Field(description='Название лабораторной работы (алгоритма)')
     key: str = pydantic.Field(description='Ключ (если требуется алгоритмом)')
     encoded_text: str = pydantic.Field(description='Текст с зашифрованными/скрытыми данными')
 
@@ -34,6 +35,8 @@ def read_root():
 
 def get_coder(kind: str, key: str) -> CoderInterface:
     match kind:
+        case 'lab7':
+            return Lab7Coder(key)
         case 'lab8':
             return Lab8Coder(key)
         case 'lab9':

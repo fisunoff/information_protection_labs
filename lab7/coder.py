@@ -16,32 +16,32 @@ def get_initial_gamma(elem_count: int, elem_len: int) -> list[int]:
 
 
 class Lab7Coder(CoderInterface):
-    k = 64
-
     def __init__(self, container_text: str = ''):
         super().__init__(container_text)
         self.des_coder = DesCoder(container_text)
 
     def encode(self, msg: str) -> str:
         result = []
-        input_block = get_initial_gamma(8, self.k)
 
-        for sym in msg:
-            # Левые k бит открытого текст
-            sym_bits = get_symbol_bit_list(sym)
+        input_block = get_initial_gamma(8, 8)
+
+        block_size = 8
+        for chunk_id in range(0, len(msg), block_size):
+            text_chunk = msg[chunk_id: chunk_id + block_size]
+
+            chunk_bits = get_text_bits_list(text_chunk)
+
             input_block_text = get_bit_list_text(input_block)
+            encoded_gamma_text = self.des_coder.des_encode(input_block_text)
+            encoded_gamma_bits = get_text_bits_list(encoded_gamma_text)
 
-            # Шифрование входного блока
-            encoded_input_block = self.des_coder.des_encode(input_block_text)
-            encoded_input_block = get_text_bits_list(encoded_input_block)
+            input_block = encoded_gamma_bits
 
-            # k-битовый вектор помещается в k правых бит входного блока
-            input_block = input_block[self.k::] + encoded_input_block[0:self.k]
+            gamma_bits_to_use = encoded_gamma_bits[:len(chunk_bits)]
 
-            # Гаммирование
-            output_block = lists_xor(sym_bits, encoded_input_block[0:self.k])
+            output_bits = lists_xor(chunk_bits, gamma_bits_to_use)
 
-            result.append(get_bit_list_text(output_block))
+            result.append(get_bit_list_text(output_bits))
 
         return ''.join(result)
 
